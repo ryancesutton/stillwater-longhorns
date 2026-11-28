@@ -1,10 +1,18 @@
 # Local Credential Inventory and Lifecycle
 
-## Current checkpoint — November 21, 2026
+## November 28 — Rivendell deployment credentials
 
-The local web/terminal version remains on `main`; deployment work is on `feature/vm-deployment`. Smaug now has separate app/MCP OS accounts, six passing dummy-file access checks, and a systemd-managed MCP socket/service. Real discovery, unknown-tool rejection and actual MCP UID/no-new-privileges/capability checks passed; ordinary `ry` socket access was denied. Root-owned code and dependencies are installed. The static-site service remained active.
+Ry supplied successful DB setup/authorization-check output. Fresh deployment passwords are generated on Rivendell with `secrets.token_hex(32)` and kept under root-only `/etc/longhorns-db` (directory 0700, password files 0600): `mysql-root-password`, `mysql-mcp-password`, and `mysql-import-password`. This is plaintext protected by OS permissions, not an encrypted vault. No credentials are delivered to Smaug yet; local Mac credentials below are separate and were not copied.
 
-The first isolation implementation uses a permission-controlled Unix socket and unprivileged stdio adapter; containerization remains a documented alternative. No real DB/model credentials or remote DB connectivity are configured, and the web app is not deployed. Next: MySQL on Rivendell, restricted connectivity/secret configuration, and adapting the web game-list path to use isolated MCP. Backups/recovery and end-to-end secret isolation remain unverified. See the [deployment runbook](deployment-runbook.md) and [threat model](deployment-threat-model.md). Earlier dated local/demo notes below are historical.
+Only the root password file is mounted read-only into the DB container for initialization. Administrative SQL travels on stdin; generated runtime passwords enter account creation through that channel. Runtime permission checks pass passwords through stdin into temporary mode-restricted client files removed after each check. Password values are not printed or put in command arguments. MySQL maintains its own authentication verifier. Root/Docker administrators remain privileged; file permissions do not protect secrets from them.
+
+Rotation must coordinate a MySQL password change with the consumer's stored file; existing sessions may require termination. No rotation/recovery test or credential backup is completed. MCP-only secret delivery and OS runtime access tests with real credentials remain future work. See the [runbook](deployment-runbook.md).
+
+## Current checkpoint — November 28, 2026
+
+The local web/terminal app remains on `main`; deployment work is on `feature/vm-deployment`. Smaug's separate MCP service, actual runtime UID/restrictions, socket-access checks and dummy-file isolation checks passed. Code/dependencies are root-owned. Rivendell now runs MySQL 8.4 in Docker with fresh root-only deployment credentials, schema/views/accounts and successful permitted/denied authorization checks on the empty database. Its published port is loopback-only; Smaug cannot yet use it.
+
+Still pending: restricted cross-VM transport, MCP-only credential delivery, data import and importer write/rollback checks on Rivendell, game-list routing through MCP, full app service deployment, real-secret isolation and backup/restore. A narrowly scoped deployment-automation identity is planned, not created. Current assistant SSH access uses `ry`; privileged steps remain human-executed. See the [security diagrams and evidence](security-controls-overview.md), [runbook](deployment-runbook.md), and [threat model](deployment-threat-model.md). Earlier dated entries below are historical.
 
 No secret values belong in this document. Paths below are relative to the repository root.
 
@@ -23,7 +31,7 @@ Database passwords were generated locally with Python `secrets.token_hex(32)`: 3
 
 Files are ignored by Git and have owner-only read/write permissions (`600`); the secrets directory uses `700`. MySQL stores its own authentication verifier. The root file is mounted into Docker using a Compose secret; import and MCP files are read by their respective local processes. Runtime code must not use the administrator secret or CFBD key.
 
-These are plaintext files, not an encrypted secret manager. Programs running as the Mac user and sufficiently privileged Docker/host administrators can access secrets. Git ignore rules do not enforce process isolation or remove already tracked secrets. Separate database grants are tested; separate runtime OS identities/container secret isolation are not implemented yet. A host compromise can cross these boundaries.
+These are plaintext files, not an encrypted secret manager. Programs running as the Mac user and sufficiently privileged Docker/host administrators can access secrets. Git ignore rules do not enforce process isolation or remove already tracked secrets. Separate database grants are tested; the Mac runtime still shares an OS user. Smaug has separately tested MCP identity/socket boundaries, but real credential delivery and end-to-end isolation remain pending. A host compromise can cross these boundaries.
 
 The credential owner should know where each file is stored and how access is revoked, even without memorizing values. Do not paste values into chat, terminal command arguments, screenshots, prompts, or logs. Keep any credential backup in a private password manager or encrypted storage, separate from public project documentation; backup/recovery has not been configured or tested.
 

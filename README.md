@@ -6,7 +6,7 @@ This is the first project in **Project Stillwater**, a collection of hands-on pr
 
 ## Status
 
-**November 21:** local web/terminal version remains on `main`; deployment work is on `feature/vm-deployment`. Smaug's systemd-managed MCP runtime passed actual process-identity, protocol and socket-denial checks; code/dependencies are root-owned. The static-site service remains active. MySQL on Rivendell, protected credentials, private DB connectivity and full web-app deployment are still pending. See the [deployment runbook](docs/deployment-runbook.md) and [threat model](docs/deployment-threat-model.md).
+**November 28:** Smaug's managed MCP runtime passed process-identity and socket-access checks. Rivendell MySQL is installed with restricted database accounts and real permitted/denied checks on an empty dataset. Cross-VM connectivity, credential delivery, import, full web-app deployment and backups remain pending. A narrow deployment-automation identity is planned, not implemented. See the [major security-control diagrams](docs/security-controls-overview.md) and [deployment runbook](docs/deployment-runbook.md). Local app remains on `main`; deployment work is on `feature/vm-deployment`.
 
 **Local data preparation and database schema are working.** CFBD source checks and offline normalization passed. MySQL 8.4.13 runs in Docker locally, with the four-table schema applied and representative database constraints verified. Real imports now contain 15 teams, 14 games, and 28 team-game statistics rows; repeated imports retained counts and IDs, and a controlled-failure rollback restored the dataset.
 
@@ -48,7 +48,7 @@ flowchart TD
 
 The demo ran locally on the developer’s Mac. MySQL is the selected database: the current instance is MySQL 8.4.13 in Docker, with persistent storage in the Compose `mysql_data` volume and a published port restricted to `127.0.0.1:3307`. Local Python code will connect through that port. The older host MySQL 5.7 installation is untouched.
 
-Deployment is planned across the friend’s two Linux VMs: app/MCP on Smaug and MySQL on Rivendell. Both are ready and setup is authorized; Smaug’s existing static site must be preserved. Remote access uses Tailscale/SSH. No deployment changes have occurred; capacity, network controls, and recovery must be inspected. OpenAI `gpt-6-luna` with low reasoning effort is selected; live API access is verified.
+Deployment is planned across the friend’s two Linux VMs: app/MCP on Smaug and MySQL on Rivendell. Both are ready and setup is authorized; Smaug’s existing static site must be preserved. Remote access uses Tailscale/SSH. Managed MCP on Smaug and MySQL/schema/accounts on Rivendell are installed and scoped checks passed. Cross-VM transport, app service, data import and recovery remain pending. OpenAI `gpt-6-luna` with low reasoning effort is selected; live API access is verified.
 The research agent retrieves structured evidence through `list_games` and `get_game_data`. The writer receives that evidence and its source references without database or retrieval-tool access. The orchestrator controls the handoff, timeouts, and usage limits.
 
 ## Data Plan
@@ -97,7 +97,7 @@ Database identities enforce database privileges, but services on one machine sti
 
 ## Development Setup
 
-Design references: [schema draft](db/schema-draft.sql), [permission plan](docs/permissions.md), and [source validation](docs/source-validation.md). The schema is applied locally with representative constraints tested; MCP view-only privileges are implemented and tested, while import-account grants are verified and runtime OS isolation remains pending.
+Design references: [schema draft](db/schema-draft.sql), [permission plan](docs/permissions.md), and [source validation](docs/source-validation.md). The schema is applied locally with representative constraints tested; MCP view-only privileges are implemented and tested, while import-account grants are verified. Smaug MCP OS/runtime separation is tested; end-to-end deployment credential isolation remains pending.
 
 See the [project outline](docs/project-outline.md) for the detailed plan, security boundaries, learning approach, and next three implementation steps.
 

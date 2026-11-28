@@ -1,6 +1,6 @@
 # Demo Presenter Outline
 
-> Historical local implementation/demo evidence. November 18 status: review and initial threat modeling are complete; split-VM deployment is planned, not verified. See the [current checkpoint](checkpoint-summary.md) and [deployment runbook](deployment-runbook.md). No new test results are implied by this documentation update.
+> Historical local implementation/demo evidence. For the November 28 partial VM deployment and current security diagrams, see [security controls overview](security-controls-overview.md). See the [current checkpoint](checkpoint-summary.md) and [deployment runbook](deployment-runbook.md). No new test results are implied by this documentation update.
 
 For suggested full phrasing compiled during rehearsal, see the [study script](demo-study-script.md). Keep this outline as the shorter presentation aid.
 

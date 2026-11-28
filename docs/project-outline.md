@@ -1,10 +1,10 @@
 # Project Stillwater / Game Day: Two-Week Outline
 
-## Current checkpoint — November 21, 2026
+## Current checkpoint — November 28, 2026
 
-The local web/terminal version remains on `main`; deployment work is on `feature/vm-deployment`. Smaug now has separate app/MCP OS accounts, six passing dummy-file access checks, and a systemd-managed MCP socket/service. Real discovery, unknown-tool rejection and actual MCP UID/no-new-privileges/capability checks passed; ordinary `ry` socket access was denied. Root-owned code and dependencies are installed. The static-site service remained active.
+The local web/terminal app remains on `main`; deployment work is on `feature/vm-deployment`. Smaug's separate MCP service, actual runtime UID/restrictions, socket-access checks and dummy-file isolation checks passed. Code/dependencies are root-owned. Rivendell now runs MySQL 8.4 in Docker with fresh root-only deployment credentials, schema/views/accounts and successful permitted/denied authorization checks on the empty database. Its published port is loopback-only; Smaug cannot yet use it.
 
-The first isolation implementation uses a permission-controlled Unix socket and unprivileged stdio adapter; containerization remains a documented alternative. No real DB/model credentials or remote DB connectivity are configured, and the web app is not deployed. Next: MySQL on Rivendell, restricted connectivity/secret configuration, and adapting the web game-list path to use isolated MCP. Backups/recovery and end-to-end secret isolation remain unverified. See the [deployment runbook](deployment-runbook.md) and [threat model](deployment-threat-model.md). Earlier dated local/demo notes below are historical.
+Still pending: restricted cross-VM transport, MCP-only credential delivery, data import and importer write/rollback checks on Rivendell, game-list routing through MCP, full app service deployment, real-secret isolation and backup/restore. A narrowly scoped deployment-automation identity is planned, not created. Current assistant SSH access uses `ry`; privileged steps remain human-executed. See the [security diagrams and evidence](security-controls-overview.md), [runbook](deployment-runbook.md), and [threat model](deployment-threat-model.md). Earlier dated entries below are historical.
 
 ## Goal
 

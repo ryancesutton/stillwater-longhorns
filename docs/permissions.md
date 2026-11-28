@@ -1,12 +1,12 @@
 # Permission Plan
 
-## Current checkpoint — November 21, 2026
+## Current checkpoint — November 28, 2026
 
-The local web/terminal version remains on `main`; deployment work is on `feature/vm-deployment`. Smaug now has separate app/MCP OS accounts, six passing dummy-file access checks, and a systemd-managed MCP socket/service. Real discovery, unknown-tool rejection and actual MCP UID/no-new-privileges/capability checks passed; ordinary `ry` socket access was denied. Root-owned code and dependencies are installed. The static-site service remained active.
+The local web/terminal app remains on `main`; deployment work is on `feature/vm-deployment`. Smaug's separate MCP service, actual runtime UID/restrictions, socket-access checks and dummy-file isolation checks passed. Code/dependencies are root-owned. Rivendell now runs MySQL 8.4 in Docker with fresh root-only deployment credentials, schema/views/accounts and successful permitted/denied authorization checks on the empty database. Its published port is loopback-only; Smaug cannot yet use it.
 
-The first isolation implementation uses a permission-controlled Unix socket and unprivileged stdio adapter; containerization remains a documented alternative. No real DB/model credentials or remote DB connectivity are configured, and the web app is not deployed. Next: MySQL on Rivendell, restricted connectivity/secret configuration, and adapting the web game-list path to use isolated MCP. Backups/recovery and end-to-end secret isolation remain unverified. See the [deployment runbook](deployment-runbook.md) and [threat model](deployment-threat-model.md). Earlier dated local/demo notes below are historical.
+Still pending: restricted cross-VM transport, MCP-only credential delivery, data import and importer write/rollback checks on Rivendell, game-list routing through MCP, full app service deployment, real-secret isolation and backup/restore. A narrowly scoped deployment-automation identity is planned, not created. Current assistant SSH access uses `ry`; privileged steps remain human-executed. See the [security diagrams and evidence](security-controls-overview.md), [runbook](deployment-runbook.md), and [threat model](deployment-threat-model.md). Earlier dated entries below are historical.
 
-Status: local MCP database authorization is implemented and tested. `stillwater_mcp` can SELECT three approved views only. The locked `stillwater_view_owner` defines those views. The import identity is also created with its required writes and denied operations tested. The stdio MCP service is implemented and tested; runtime OS isolation remains deferred. See the [MCP review](mcp-review.md). See [database checks](local-database-checks.md). Ry has confirmed both VMs ready and sudo privileges on each.
+Status: local MCP database authorization is implemented and tested. `stillwater_mcp` can SELECT three approved views only. The locked `stillwater_view_owner` defines those views. The import identity is also created with its required writes and denied operations tested. The stdio MCP service is implemented and tested; Smaug MCP OS/runtime separation is implemented and tested; end-to-end real-credential isolation is still pending. See the [MCP review](mcp-review.md). See [database checks](local-database-checks.md). Ry has confirmed both VMs ready and sudo privileges on each.
 
 ## Identities and Privileges
 
@@ -43,7 +43,7 @@ See the [credential inventory and lifecycle plan](credentials.md) for file locat
 
 Keep private configuration outside Git and logs. On the VM, use distinct OS identities or suitably isolated containers where permitted so the agent runtime cannot read import/admin secrets. Merely using separate MySQL accounts does not isolate files owned by a shared OS user. Single-host compromise or privileged host access remains a shared risk.
 
-Current local implementation: MySQL 8.4.13 in Docker publishes only `127.0.0.1:3307` to the Mac, using a separate persistent volume. The old host installation is untouched. The administrator password is a private ignored file mounted as a Compose secret; it is not an encrypted vault. MCP credentials are generated into an owner-only ignored file. Import credentials are stored separately in an owner-only ignored file; OS isolation remains pending.
+Current local implementation: MySQL 8.4.13 in Docker publishes only `127.0.0.1:3307` to the Mac, using a separate persistent volume. The old host installation is untouched. The administrator password is a private ignored file mounted as a Compose secret; it is not an encrypted vault. MCP credentials are generated into an owner-only ignored file. Import credentials are stored separately in an owner-only ignored file; the Mac runtime remains same-user, separate from the verified Smaug MCP OS boundary.
 
 Future VM plan: MySQL on Rivendell must accept only the intended private app-host path from Smaug, with network restrictions and database grants verified separately. The final listener/tunnel mechanism is not configured. Access the terminal application through SSH over Tailscale; MagicDNS resolves the host name and does not grant database privileges. Use local MCP transport initially. No remote configuration is authorized by this document alone.
 
@@ -84,3 +84,8 @@ Verification: `python scripts/check_mcp_permissions.py` connects via TCP inside 
 ## Local Browser Interface
 
 The new web process lists games using the existing bounded retrieval helper and MCP database identity, then invokes the existing orchestrator for generation. The browser receives public game evidence and a local request-verification token, never database or model credentials. Aliases are reviewed public configuration and grant no additional permissions. JavaScript selection checks do not replace server validation or database enforcement. No database identities/grants were changed for the UI. See [web UI](web-ui.md).
+
+
+## Planned deployment automation identity
+
+Distinct from human `ry` and runtime identities; not yet created. Define narrowly allowed hosts, artifacts, paths and deployment actions before granting access. No blanket sudo, unrestricted Docker access, arbitrary root command/script execution, self-approval or modification of its own policies. Keep provisioning/database administration separate where possible. Require independently approved artifacts, attributed execution, credential revocation and tested denied operations. Current manual sudo execution remains in place until a reviewed alternative is configured. See [security controls overview](security-controls-overview.md).

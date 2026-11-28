@@ -1,6 +1,6 @@
 # Deployment Threat Model — Initial Draft
 
-Prepared November 18, 2026 with Ry. This is a guided first pass, not a complete security assessment. No remote configuration was inspected or changed for this draft.
+Initially prepared November 18 and updated through November 28, 2026 with Ry. This is a guided working threat model, not a complete assessment. Remote MCP/MySQL setup has since advanced; latest evidence is summarized below and in the runbook.
 
 ## Scope, assets, and assumptions
 
@@ -60,3 +60,13 @@ Runtime design update: the first implementation will use a separately managed sy
 
 
 November 21 installation result: Ry's corrected installer run passed real systemd MCP discovery, unknown-tool rejection, actual process UID/no-new-privileges/effective-capability checks, and denial of ordinary `ry` socket access. Root-owned code/venv and a root-owned socket restricted to the app group are installed. This advances OS/runtime isolation evidence for T1, but real secret placement and database/network restrictions remain unconfigured. The app's direct game-list DB path still needs adaptation; do not claim end-to-end secret isolation yet.
+
+
+November 28: Ry supplied successful Rivendell DB setup results: MCP approved empty-view reads succeeded and six forbidden operations returned privilege error 1142; importer table reads succeeded while private reads/DELETE/DDL were denied. MySQL is published only on Rivendell loopback. This advances database enforcement evidence for T4, but cross-VM reachability, secret delivery, populated data, backups and end-to-end security remain unverified. Fresh deployment passwords remain root-only on Rivendell.
+
+
+## T7 — Deployment assistant authority (new design item)
+
+Current starting access: the assistant authenticates SSH as human `ry` and prepares scripts; Ry reviews/executes privileged steps using sudo. Malicious or mistaken generated code could exploit broad authority when executed. Human execution is an approval gate but does not prove script safety. The runtime MCP/database grants do not constrain this separate deployment workflow.
+
+Plan a distinct narrowly scoped automation identity with independently controlled policy, approved artifacts/actions, restricted host/path access, no broad sudo/rootful Docker, no self-approval, and attributed execution/revocation/denial tests. Separate code authoring from privileged execution and review whether a privileged wrapper can be redirected through arguments or writable files. Short-lived credentials/pipeline gates are options, not configured controls. Assign risk rating after defining concrete access/exposure; current residual risk is not eliminated by prompts or model review. See [control diagrams](security-controls-overview.md).

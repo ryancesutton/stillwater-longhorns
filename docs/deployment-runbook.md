@@ -123,3 +123,25 @@ Installer correction: the first execution stopped during preflight because query
 Ry executed the corrected installer successfully. Dependencies installed offline and `pip check` passed. The socket was enabled for boot and activated. Actual managed MCP discovery returned exactly the two approved tools; an unregistered SQL tool was rejected without DB access. Active-process metadata confirmed the `longhorns_mcp` UID, no-new-privileges enabled and zero effective capabilities. Ordinary `ry` socket access was denied. The socket is root-owned, group `longhorns_app`, mode 0660; final code and venv directories are root-owned, mode 0755. MCP starts per permitted connection rather than remaining continuously running when idle.
 
 A pip cache warning during consistency checking reflects the service user's unavailable/non-writable cache directory; `pip check` completed successfully. No runtime write permission was added to silence it. No database credentials or live model access are configured. Next: protected credential/configuration design, Rivendell MySQL setup and private connection controls, then route web game-list retrieval through the isolated MCP boundary. The full app is not yet deployed.
+
+## November 28 — Rivendell database preparation
+
+Read-only inspection confirmed Rivendell had no database/container runtime and sufficient memory/disk. Ry installed Ubuntu `docker.io` and supplied successful Docker client/engine 29.1.3 output. No application identity has been added to the Docker group. Package output reported a pending kernel reboot; maintenance/recovery verification remains separate.
+
+Prepared and privately staged `deploy/setup-rivendell-db.py` with the existing schema/views/grants SQL. Execution is pending: review, then `sudo python3 ~/longhorns-db-setup/setup-rivendell-db.py` on Rivendell. It refuses existing project state, pulls MySQL 8.4.13 and records/uses its image ID, creates a persistent named volume, caps resources/logs, publishes only loopback port 3307, and generates fresh root/MCP/import credentials root-only under `/etc/longhorns-db`. No old local credentials are copied. Administrator SQL is passed on stdin and raw errors are suppressed. One-time DDL can partially complete; inspect failures rather than rerunning or deleting volumes/secrets.
+
+The intended checks are authenticated readiness/version, approved MCP view reads, six denied MCP operations, importer authentication/table reads and three denied operations, plus published-port configuration. These are pending real execution. Two offline safety tests passed for secret-output/argument exclusion, private file modes, loopback configuration and refusal to alter existing state. They do not prove actual MySQL grants or network enforcement. Importer writes/transactions, imported data, private cross-VM transport, credential delivery to Smaug and backups remain pending.
+
+Session priority: preserve time for mentor-meeting practice. After the DB milestone, pause app deployment and drill identity/agentic concepts against actual controls and remaining gaps. Do not describe a loopback-only DB as reachable from Smaug before a restricted connection path is implemented/tested.
+
+
+### November 28 execution result — supplied by Ry
+
+MySQL initialization, schema, locked view owner and separate runtime accounts succeeded. MCP read all three empty approved views; six base/private read, write and DDL checks returned MySQL privilege error 1142. The importer authenticated/read four tables and was denied private reads, DELETE and DDL. Published port configuration was verified as Rivendell loopback 3307. Fresh root-only credentials were created in `/etc/longhorns-db` without values displayed. These are real installer results supplied by Ry, not independent direct inspection of protected files by Codex. Importer write/rollback tests and populated evidence remain unverified on Rivendell.
+
+Pause deployment here for the comprehensive identity/agentic review before app-user/process deployment. Cross-VM transport, MCP credential delivery to Smaug, data import and backups remain pending. Do not rerun the one-time DB setup script.
+
+
+## Planned automation-identity exercise
+
+Create a distinct deployment identity only after reviewing exact allowed operations, artifact integrity/approval, target paths and ownership. It must not receive unrestricted sudo/rootful Docker or execute arbitrary writable scripts as root. Keep authoring/review/approval separate from deployment authority; test both authorized deployment and denied credential/policy/unrelated-host access. Consider short-lived credentials and recorded attribution. Current SSH uses human `ry` with human-executed sudo; no automation identity/pipeline has been created. This is a separate control boundary from the app's research/writer workflow. [Diagram and current evidence](security-controls-overview.md).

@@ -1,6 +1,12 @@
 # Checkpoint: Local Data and Database Boundaries
 
-## November 21: Current Deployment Checkpoint
+## November 28: Rivendell MySQL Milestone and Review Pause
+
+Ry installed Docker on Rivendell and ran the one-time MySQL 8.4 installer. Supplied output confirms schema/accounts/views created, three approved empty-view reads succeeded, six MCP forbidden operations and three importer forbidden operations were denied, importer authentication/table reads succeeded, and published port configuration is loopback-only at 3307. Fresh deployment credentials stay root-only on Rivendell. No secret values were displayed or copied from the Mac.
+
+The dataset is not imported. Smaug-to-Rivendell access, MCP credential delivery, importer write/rollback checks on Rivendell and backups remain pending. Smaug's managed MCP runtime was verified in the previous checkpoint; the full app is not deployed. A comprehensive deployment/identity/agentic review is underway before app-user/process setup. Use the [credential notes](credentials.md) and [deployment runbook](deployment-runbook.md); distinguish observed enforcement from planned controls and model behavior.
+
+## November 21: Historical MCP Deployment Checkpoint
 
 Completed the first real OS/runtime identity boundary on Smaug: separate locked non-login service accounts, six dummy-secret access checks, Linux/Python staging tests, then administrator-owned MCP code/venv and a systemd-managed local socket. The installed service passed real two-tool discovery, unknown-tool rejection, actual `longhorns_mcp` UID/no-new-privileges/zero-effective-capabilities verification, and denial of ordinary `ry` socket access. Socket enabled/active and static-site service active were independently confirmed over SSH. No paid calls or real credentials were involved.
 
@@ -82,3 +88,12 @@ The writer now prefers broader use of supplied statistics across 5–6 claims, w
 The [glass-to-metal review](glass-to-metal-review.md) and [demo outline](demo-outline.md) are prepared. Repeat a short walkthrough, then rehearse near the presentation. Same-user secret-file access, no public/user-authenticated deployment, sampled factual evaluation, and no hard dollar cap remain explicit limits. Main has not been merged with the UI feature branch.
 
 Subsequent abbreviated review and guided verbal rehearsal are complete. The [study script](demo-study-script.md) compiles suggested wording from each segment; a continuous timed/browser rehearsal remains separate. Post-demo priorities clarified by Ry: VM deployment with environment-specific security work, then exploring live web-assisted alias checks. Runtime aliases remain static; no remote actions or new model/web capabilities were implemented. Further features remain deferred.
+
+
+## November 28 — Mentor Meeting Handoff
+
+The [security controls overview](security-controls-overview.md) diagrams the working local app and the partially deployed VMs separately, with evidence limits and pending links. Plan a dedicated narrowly scoped automation identity rather than using human `ry` indefinitely; no such identity, short-lived deployment credentials or release pipeline exists yet. Current independent sudo execution remains a human gate, not proof of script safety. See the permission plan and runbook for follow-up.
+
+Rivendell installer source and two offline safety tests are included in this checkpoint alongside Ry's reported real DB authorization results. Test results must not be confused: fake-Docker tests verify installer handling, while actual MySQL denied operations verify grants. More review is planned before the meeting, focusing on evidence precision, OS/DB identity differences, socket communication versus authority, credential lifecycle and agent proposal versus enforced execution.
+
+November 28 pre-commit validation: all 45 offline Python tests passed, including the two Rivendell installer safety cases. Local Markdown links and whitespace checks passed. Mermaid source diagrams were prepared; automated diagram rendering was not available in this session.

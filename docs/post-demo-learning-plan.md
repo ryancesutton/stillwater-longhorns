@@ -2,15 +2,15 @@
 
 Prepared November 2, 2026 for Ry to review. This is a proposed next-phase plan, not a record of completed controls or authorization for remote/cloud changes. Updated November 18: the mentor specifically prioritizes agentic identity security. VM setup is authorized and readiness confirmed; see the current deployment checkpoint below.
 
-## November 21 Progress and Cadence
+## November 28 Progress and Cadence
 
-First managed MCP runtime is installed on Smaug and identity/socket checks passed; real credentials, Rivendell MySQL and full app remain pending. Use the [current checkpoint](checkpoint-summary.md) rather than interpreting original phase estimates as remaining work. Current mechanism is a separate systemd service; containerization remains an alternative, not a requirement already implemented.
+Managed MCP runtime is installed on Smaug and identity/socket checks passed. Rivendell MySQL/schema/accounts are now installed with empty-data read/denial checks. Credentials remain root-only on Rivendell; cross-VM transport, import, full app and recovery remain pending. Use the [current checkpoint](checkpoint-summary.md) rather than interpreting original phase estimates as remaining work. Current mechanism is a separate systemd service; containerization remains an alternative, not a requirement already implemented.
 
 Tentative interview target: mid-February 2027. Aim for 3–4 sessions/week, typically 60–90 minutes as available, with one main concept, applied evidence, and a short recap. Use late November/December for deployment and foundations, January for identity/agentic exercises, and early February for scenario practice and weak areas. Adjust with mentor feedback; estimates do not guarantee readiness. Introduce new Linux/network mechanisms gradually and revisit glossary terms through exercises.
 
 ## Current Sequence and Learning Focus
 
-Guided review is complete and the [initial threat model](deployment-threat-model.md) is drafted. Next: read-only VM inspection → identity/secret/network design → staged deployment → positive/negative checks → deeper identity and agentic-security exercises. Smaug hosts app/MCP alongside the existing static site; Rivendell hosts MySQL. Deployment is planned, not implemented.
+Guided review is complete and the [initial threat model](deployment-threat-model.md) is drafted. Next: read-only VM inspection → identity/secret/network design → staged deployment → positive/negative checks → deeper identity and agentic-security exercises. Smaug hosts managed MCP alongside the static site; Rivendell hosts the initialized MySQL database. The full app, cross-VM path and dataset import are still pending.
 
 Pair concepts and current primary-source industry context with applied learning: authentication/authorization, human versus workload identities, delegation, credential lifecycle and attribution; separately cover prompt injection, tool misuse, evidence/output checks and resource limits. Roles do not automatically create security identities. Explain unfamiliar OS/network/web mechanisms before asking Ry to invent attack paths.
 
@@ -133,3 +133,8 @@ Reviewed November 2, 2026. Job listings and product guidance can change. Use the
 - [OWASP ASVS](https://asvs.owasp.org/): use selected verification requirements as a learning checklist, not a claim of compliance.
 - [OWASP LLM risks](https://genai.owasp.org/llm-top-10/) and [agentic application guidance](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/): risk categories for expanding model/tool functionality.
 - [AWS IAM security practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) and [S3 security practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html): identity and private-storage considerations for the later cloud exercise.
+
+
+## Additional priority: deployment automation authority
+
+Introduce a dedicated narrow automation identity after defining its exact deployment actions and approval/artifact boundaries. Keep it distinct from human `ry` and runtime identities. Do not grant blanket sudo/Docker access. Learn constrained execution, short-lived credential options, independent approval, audit attribution, revocation and denial tests. This is planned and should not delay the current mentor-focused review. Use [security controls overview](security-controls-overview.md) to explain the boundary between the coding/deployment assistant and the app's research/writer agents.

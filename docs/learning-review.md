@@ -1,10 +1,10 @@
 # Periodic Knowledge Checks
 
-## Current checkpoint — November 21, 2026
+## Current checkpoint — November 28, 2026
 
-The local web/terminal version remains on `main`; deployment work is on `feature/vm-deployment`. Smaug now has separate app/MCP OS accounts, six passing dummy-file access checks, and a systemd-managed MCP socket/service. Real discovery, unknown-tool rejection and actual MCP UID/no-new-privileges/capability checks passed; ordinary `ry` socket access was denied. Root-owned code and dependencies are installed. The static-site service remained active.
+The local web/terminal app remains on `main`; deployment work is on `feature/vm-deployment`. Smaug's separate MCP service, actual runtime UID/restrictions, socket-access checks and dummy-file isolation checks passed. Code/dependencies are root-owned. Rivendell now runs MySQL 8.4 in Docker with fresh root-only deployment credentials, schema/views/accounts and successful permitted/denied authorization checks on the empty database. Its published port is loopback-only; Smaug cannot yet use it.
 
-The first isolation implementation uses a permission-controlled Unix socket and unprivileged stdio adapter; containerization remains a documented alternative. No real DB/model credentials or remote DB connectivity are configured, and the web app is not deployed. Next: MySQL on Rivendell, restricted connectivity/secret configuration, and adapting the web game-list path to use isolated MCP. Backups/recovery and end-to-end secret isolation remain unverified. See the [deployment runbook](deployment-runbook.md) and [threat model](deployment-threat-model.md). Earlier dated local/demo notes below are historical.
+Still pending: restricted cross-VM transport, MCP-only credential delivery, data import and importer write/rollback checks on Rivendell, game-list routing through MCP, full app service deployment, real-secret isolation and backup/restore. A narrowly scoped deployment-automation identity is planned, not created. Current assistant SSH access uses `ry`; privileged steps remain human-executed. See the [security diagrams and evidence](security-controls-overview.md), [runbook](deployment-runbook.md), and [threat model](deployment-threat-model.md). Earlier dated entries below are historical.
 
 Use this as a standing learning plan for future project sessions. Start with one short recall question; use 3–5 questions at major checkpoints. Ask one at a time, wait for an answer, and explain corrections using the relevant code. Looking at code/docs is encouraged. Prefer project architecture, implementation and security over unrelated protocol details.
 
@@ -95,3 +95,12 @@ Use normal operation → possible abuse → control → observable test. Supply 
 - Mentor exercise: at requirements/coding/review/testing/deployment/operations stages, replace a human with an agent conceptually; identify delegated authority, untrusted inputs, independent approval/enforcement, attribution, containment and recovery. Do not let an agent approve its own consequential changes by default.
 - Tentative interview target mid-February 2027. Agreed cadence roughly 3–4 sessions/week, generally 60–90 minutes, adjusted to work/family. Start with available time and build/review/interview intent; end with recap and next step. No hiring/readiness guarantee. S3/new features remain secondary to identity and agentic fundamentals.
 - Next recall: who selects MCP's UID; why socket access does not confer its identity; why root-owned code does not execute as root; what the current deployment checks do and do not establish.
+
+
+## November 28 — Review evidence and next drill
+
+Independent answers: OS versus DB permission layers, root-owned code preventing runtime modification, DB SELECT grants blocking deletion, lack of cross-VM DB configuration, password-file changes alone not revoking DB access, agent tool validation, and dangers of giving a deployer broad sudo. Partial answers requiring clarification: socket messaging does not transfer UID/groups; dummy-file tests prove specific read denials rather than all forbidden operations; credentials are root-only and Smaug has not received them. Do not overstate mastery or infer answers to unasked/unfinished questions.
+
+Brief meeting drill, one question at a time: (1) current deployed versus pending paths; (2) service identity versus DB identity and who enforces each; (3) malicious instruction followed but tool/DB action denied; (4) credential theft containment and existing sessions; (5) replacing a human deployer with an agent and independent approval/authority. Give feedback before the next question, with concise meeting-ready phrasing when helpful.
+
+Revisit the agentic glossary through concrete cases: guidance, indirect injection, trust boundary, tool allowlist, excessive agency, confused deputy, exfiltration, approval gate, execution budget, sandboxing, defense in depth and scoped evaluations. Deployment-assistant authority is separate from app-agent authority; read the new [diagram overview](security-controls-overview.md). All are learning topics, not claims every control is implemented.

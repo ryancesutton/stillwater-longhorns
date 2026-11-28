@@ -15,3 +15,8 @@ App/orchestrator and MCP on Smaug; MySQL on Rivendell. Browser access initially 
 Rivendell output supplied by Ry: Ubuntu 24.04.5 LTS, 3.8 GiB RAM (3.4 GiB then available), 55 GiB then free disk. Refresh capacity and inspect Smaug before installation. These are non-AWS VMs on the owner's PC; S3/account permissions remain separate future questions.
 
 Use the [deployment runbook](deployment-runbook.md) and [threat model](deployment-threat-model.md). Keep passwords, keys, private addresses and connection details outside public documentation, prompts and logs. No further owner confirmation is needed for the already authorized setup; inspect technical constraints and coordinate if requirements expand.
+
+
+## November 28 progress
+
+MCP runtime isolation is implemented/tested on Smaug; MySQL schema/accounts and empty-data allowed/denied checks are implemented on Rivendell. Restricted cross-VM transport, imports, real credential delivery and recovery remain pending. A narrow deployment automation identity is a new design item, not an existing account or new blanket permission request. See the [current diagrams](security-controls-overview.md).
