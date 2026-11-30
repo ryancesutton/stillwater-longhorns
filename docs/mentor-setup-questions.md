@@ -1,5 +1,11 @@
 # VM Deployment — Mentor Answers and Remaining Checks
 
+## Project closeout — November 30, 2026
+
+Prerequisite learning objectives for the next capstone are complete; active work is moving there. This document retains historical implementation/test evidence, not a claim of completed production deployment or security mastery. See the [final checkpoint](checkpoint-summary.md) and [transition plan](post-demo-learning-plan.md).
+
+VM teardown is authorized and staged but execution is not yet reported. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
+
 ## Confirmed by owner / Ry
 
 - **Hosts and access:** Smaug and Rivendell are available to Ry, using SSH user `ry`. Ry confirmed unrestricted sudo on both.

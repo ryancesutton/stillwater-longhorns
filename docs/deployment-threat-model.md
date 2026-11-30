@@ -1,5 +1,11 @@
 # Deployment Threat Model — Initial Draft
 
+## Project closeout — November 30, 2026
+
+Prerequisite learning objectives for the next capstone are complete; active work is moving there. This document retains historical implementation/test evidence, not a claim of completed production deployment or security mastery. See the [final checkpoint](checkpoint-summary.md) and [transition plan](post-demo-learning-plan.md).
+
+VM teardown is authorized and staged but execution is not yet reported. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
+
 Initially prepared November 18 and updated through November 28, 2026 with Ry. This is a guided working threat model, not a complete assessment. Remote MCP/MySQL setup has since advanced; latest evidence is summarized below and in the runbook.
 
 ## Scope, assets, and assumptions

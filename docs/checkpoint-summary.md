@@ -1,5 +1,15 @@
 # Checkpoint: Local Data and Database Boundaries
 
+## Project closeout — November 30, 2026
+
+**The prerequisite learning objectives for the next capstone are complete; active work is moving to that capstone.** This is completion of the introductory learning phase, not a claim of security mastery, production readiness, or completion of every original feature/deployment goal.
+
+Stillwater remains a reference for data ingestion/provenance, MySQL grants, bounded MCP tools, research/writer orchestration, negative testing, and Linux service-identity separation. The local app is working; partial VM deployment evidence is retained below. Full cross-VM app deployment, remote data import, real secret delivery and backup/restore were not completed and are superseded by the capstone transition, rather than silently marked done.
+
+Ry authorized removing both VM projects, including the static site and database. Cleanup scripts are staged and previewed, **but execution/results have not yet been reported**. Do not describe the VMs as clean. Local/GitHub project files are retained. Historical commands and installed-state claims below are references, not current capstone setup instructions.
+
+Capstone priorities: interview readiness and understanding/hardening during the build over feature throughput; at least eight hours/week; biweekly mentor checkpoints; human-reviewed PRs and independently enforced consequential release/security approvals. New repository/chat handoff and detailed charter are next-session work. Application selection and the exact completion date remain undecided; late March/April is the desired target, while a full six months from the initial discussion extends into late May. See the [learning and transition plan](post-demo-learning-plan.md) and [teardown status](deployment-runbook.md).
+
 ## November 28: Rivendell MySQL Milestone and Review Pause
 
 Ry installed Docker on Rivendell and ran the one-time MySQL 8.4 installer. Supplied output confirms schema/accounts/views created, three approved empty-view reads succeeded, six MCP forbidden operations and three importer forbidden operations were denied, importer authentication/table reads succeeded, and published port configuration is loopback-only at 3307. Fresh deployment credentials stay root-only on Rivendell. No secret values were displayed or copied from the Mac.
@@ -97,3 +107,10 @@ The [security controls overview](security-controls-overview.md) diagrams the wor
 Rivendell installer source and two offline safety tests are included in this checkpoint alongside Ry's reported real DB authorization results. Test results must not be confused: fake-Docker tests verify installer handling, while actual MySQL denied operations verify grants. More review is planned before the meeting, focusing on evidence precision, OS/DB identity differences, socket communication versus authority, credential lifecycle and agent proposal versus enforced execution.
 
 November 28 pre-commit validation: all 45 offline Python tests passed, including the two Rivendell installer safety cases. Local Markdown links and whitespace checks passed. Mermaid source diagrams were prepared; automated diagram rendering was not available in this session.
+
+
+## Final Learning-Phase Handoff
+
+Completed prerequisite exposure and applied demonstrations: historical data validation/normalization, provenance/hashes, transactions/upserts, independent DB identities/views/grants, MCP client/server/tool validation, model roles versus execution control, evidence/output limits, scoped injection tests, resource/logging limits, threat-model drafting, SSH key authentication and real Linux identity/runtime checks. Evidence is scenario-specific; ongoing foundational learning and interview practice remain capstone priorities.
+
+Unfinished Stillwater deployment tasks are superseded by the new capstone. Teardown scripts and four offline cleanup safety tests are retained, with no claim of successful remote deletion. New capstone packet should carry Ry's background, demonstrated versus prompted understanding, agreed cadence, mentor's human-to-agent SDLC substitution exercise, narrow automation identity requirement, and human PR/release checkpoints. Do not copy secrets or assume a new chat inherits this conversation. No new capstone repository, GitHub Project, issues, or workflow has been created here.

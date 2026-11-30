@@ -4,7 +4,17 @@ A Texas Longhorns football briefing app exploring historical data ingestion, mul
 
 This is the first project in **Project Stillwater**, a collection of hands-on projects exploring AI systems and secure software architecture. Developed collaboratively with OpenAI Codex, it combines AI-assisted planning, implementation, and review with human direction and verification. The goal is to build something useful while documenting the architecture, permissions, and engineering tradeoffs behind it.
 
-## Status
+## Status — Prerequisite Learning Phase Complete
+
+As of November 30, 2026, the prerequisite learning objectives for the next capstone are complete. Active development is moving to a separate agent-assisted cybersecurity software-delivery capstone. This repository is retained as a learning reference; this milestone does not establish production readiness, general security assurance, or complete deployment.
+
+The local briefing app works. Smaug MCP and Rivendell MySQL reached independently tested partial-deployment milestones, but cross-VM connectivity, remote data import, credential delivery, full app service and backup/restore remained unfinished. Those tasks are superseded by the capstone, not marked implemented.
+
+VM teardown is authorized and scripts are staged; execution is still awaiting user-reported results. The static site/database must not be described as removed until verified. Local and GitHub repositories are preserved. The new project will prioritize interview understanding and hardening, at least eight hours/week, biweekly mentor reviews, human PR approval and enforced consequential deployment gates. Its charter/context handoff and application choice are pending.
+
+See [final checkpoint](docs/checkpoint-summary.md), [learning/transition plan](docs/post-demo-learning-plan.md), and [VM teardown runbook](docs/deployment-runbook.md). Earlier status and setup sections below record historical work.
+
+## Historical Implementation Status
 
 **November 28:** Smaug's managed MCP runtime passed process-identity and socket-access checks. Rivendell MySQL is installed with restricted database accounts and real permitted/denied checks on an empty dataset. Cross-VM connectivity, credential delivery, import, full web-app deployment and backups remain pending. A narrow deployment-automation identity is planned, not implemented. See the [major security-control diagrams](docs/security-controls-overview.md) and [deployment runbook](docs/deployment-runbook.md). Local app remains on `main`; deployment work is on `feature/vm-deployment`.
 

@@ -1,5 +1,11 @@
 # Staged VM Deployment Runbook
 
+## Project closeout — November 30, 2026
+
+Prerequisite learning objectives for the next capstone are complete; active work is moving there. This document retains historical implementation/test evidence, not a claim of completed production deployment or security mastery. See the [final checkpoint](checkpoint-summary.md) and [transition plan](post-demo-learning-plan.md).
+
+VM teardown is authorized and staged but execution is not yet reported. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
+
 Current status: November 18, 2026. Initial read-only inspection completed; no application/database deployment changes applied. Ry installed a dedicated SSH public key on both hosts and key-based access from this session succeeded. The local working app remains the fallback. Owner permission and Ry's sudo capability on Smaug and Rivendell are confirmed.
 
 ## Target and gates
@@ -145,3 +151,15 @@ Pause deployment here for the comprehensive identity/agentic review before app-u
 ## Planned automation-identity exercise
 
 Create a distinct deployment identity only after reviewing exact allowed operations, artifact integrity/approval, target paths and ownership. It must not receive unrestricted sudo/rootful Docker or execute arbitrary writable scripts as root. Keep authoring/review/approval separate from deployment authority; test both authorized deployment and denied credential/policy/unrelated-host access. Consider short-lived credentials and recorded attribution. Current SSH uses human `ry` with human-executed sudo; no automation identity/pipeline has been created. This is a separate control boundary from the app's research/writer workflow. [Diagram and current evidence](security-controls-overview.md).
+
+## Capstone transition — authorized project teardown, execution pending
+
+Ry has explicitly reprioritized a new cybersecurity SDLC capstone and authorized removing the current projects/data from both VMs, including the static site. The earlier static-site preservation requirement is superseded for this teardown. Local Mac files and GitHub repositories are not being deleted. Capstone priorities: interview readiness first; understanding/hardening during every milestone even at the expense of features; at least eight hours/week; biweekly mentor reviews. New repository/chat handoff and preservation inventory are next-session work, not completed artifacts.
+
+Read-only inventory confirmed Smaug's named MCP units/runtime/accounts and Linrei site/user service, plus Rivendell's DB credential directory and installer payload. Prepared `deploy/reset-project-vms.py` and staged it under `~/capstone-reset` on both hosts. Default invocation is preview-only. Destructive execution requires Ry's sudo terminal: `sudo python3 ~/capstone-reset/reset-project-vms.py --execute`. No destructive execution has occurred yet.
+
+Scope: stop/remove the named Smaug services, runtime/staging/site files and service identities; remove Rivendell's labelled project DB container, exact named DB volume, root-only project credentials and staging directory. Database deletion is irreversible without an external backup; no backup is asserted. No broad prune, account-home recursion or arbitrary deletion path is accepted. Four offline safety checks passed: preview invokes no system commands, unlisted paths refused, symlink targets preserved, wrong container labels stop deletion. Real cleanup results remain pending.
+
+SSH/Tailscale/ry/base OS, installed packages, Docker engine/public-image caches and system journals are retained. This is project teardown, not a fresh OS image, cryptographic erasure or snapshot removal. A true OS rebuild must be performed through the VM host. Keep SSH credentials private; retiring project runtime accounts does not revoke the administrator SSH key.
+
+November 30 capstone handoff requirement: Ry requires human PR review before merge and independent human checkpoints for scope/design acceptance, security-sensitive authority changes, destructive operations, production releases and risk acceptance. Bind production approval to the reviewed artifact/target and enforce it through repository/pipeline permissions outside the agents. Preserve audit attribution and define bounded emergency/rollback authority. These gates are planned, not configured. Carry the detailed requirements from [learning plan](post-demo-learning-plan.md#november-30--capstone-human-checkpoints-handoff-requirement) into the new project's charter/backlog. VM teardown execution is still pending user-reported results.

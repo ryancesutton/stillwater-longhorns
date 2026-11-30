@@ -1,5 +1,15 @@
 # Post-Demo Learning and Security Engineering Plan
 
+## Project closeout — November 30, 2026
+
+**The prerequisite learning objectives for the next capstone are complete; active work is moving to that capstone.** This is completion of the introductory learning phase, not a claim of security mastery, production readiness, or completion of every original feature/deployment goal.
+
+Stillwater remains a reference for data ingestion/provenance, MySQL grants, bounded MCP tools, research/writer orchestration, negative testing, and Linux service-identity separation. The local app is working; partial VM deployment evidence is retained below. Full cross-VM app deployment, remote data import, real secret delivery and backup/restore were not completed and are superseded by the capstone transition, rather than silently marked done.
+
+Ry authorized removing both VM projects, including the static site and database. Cleanup scripts are staged and previewed, **but execution/results have not yet been reported**. Do not describe the VMs as clean. Local/GitHub project files are retained. Historical commands and installed-state claims below are references, not current capstone setup instructions.
+
+Capstone priorities: interview readiness and understanding/hardening during the build over feature throughput; at least eight hours/week; biweekly mentor checkpoints; human-reviewed PRs and independently enforced consequential release/security approvals. New repository/chat handoff and detailed charter are next-session work. Application selection and the exact completion date remain undecided; late March/April is the desired target, while a full six months from the initial discussion extends into late May. See the [learning and transition plan](post-demo-learning-plan.md) and [teardown status](deployment-runbook.md).
+
 Prepared November 2, 2026 for Ry to review. This is a proposed next-phase plan, not a record of completed controls or authorization for remote/cloud changes. Updated November 18: the mentor specifically prioritizes agentic identity security. VM setup is authorized and readiness confirmed; see the current deployment checkpoint below.
 
 ## November 28 Progress and Cadence
@@ -138,3 +148,16 @@ Reviewed November 2, 2026. Job listings and product guidance can change. Use the
 ## Additional priority: deployment automation authority
 
 Introduce a dedicated narrow automation identity after defining its exact deployment actions and approval/artifact boundaries. Keep it distinct from human `ry` and runtime identities. Do not grant blanket sudo/Docker access. Learn constrained execution, short-lived credential options, independent approval, audit attribution, revocation and denial tests. This is planned and should not delay the current mentor-focused review. Use [security controls overview](security-controls-overview.md) to explain the boundary between the coding/deployment assistant and the app's research/writer agents.
+
+## November 30 — Capstone human checkpoints (handoff requirement)
+
+Ry explicitly requires human PR review and appropriate human checkpoints throughout the new capstone SDLC. Carry this requirement into its charter, repository instructions, GitHub issues and delivery design. These controls are requirements, not configured protections in the current repository.
+
+- Agents may draft stories/designs, code, tests and PRs. A human reviews/approves PRs before merge; agents must not approve their own work or bypass the gate. Define protected branches, required checks and independent approval permissions during repository setup.
+- Human acceptance of requirements and material architecture/threat-model decisions establishes the authorized scope before consequential implementation.
+- Changes to identities/privileges, secret handling, network exposure, dependencies with significant trust implications, and destructive data/schema operations require explicit review appropriate to their risk.
+- Production releases require an independent human approval of the specific artifact, target and consequential parameters, supported by passing automated checks. The executing identity cannot modify its own approval policy or substitute a different artifact after approval.
+- Establish human checkpoints for production-impacting experiments, incident escalation and risk acceptance. Design bounded, preauthorized emergency/rollback procedures rather than assuming every recovery action must wait for a new manual decision.
+- Enforce gates in repository/pipeline/access policy, not just agent prompts. Record who proposed, reviewed, approved and executed changes. Human approval complements testing, least privilege, monitoring and recovery; it does not prove correctness by itself.
+
+Specific tooling, approval roles, GitHub plan capabilities and exception policies remain to be selected. This is a risk-based delivery design, not a claim that every industry uses the same checkpoints or that the project meets a regulatory standard. Routine low-risk work within approved scope need not acquire an extra manual gate at every command.

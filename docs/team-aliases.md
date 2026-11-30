@@ -1,5 +1,11 @@
 # Reviewed Opponent Aliases
 
+## Project closeout — November 30, 2026
+
+Prerequisite learning objectives for the next capstone are complete; active work is moving there. This document retains historical implementation/test evidence, not a claim of completed production deployment or security mastery. See the [final checkpoint](checkpoint-summary.md) and [transition plan](post-demo-learning-plan.md).
+
+VM teardown is authorized and staged but execution is not yet reported. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
+
 > Historical local implementation/demo evidence. For the November 28 partial VM deployment and current security diagrams, see [security controls overview](security-controls-overview.md). See the [current checkpoint](checkpoint-summary.md) and [deployment runbook](deployment-runbook.md). No new test results are implied by this documentation update.
 
 Reviewed November 1, 2026 using official university/athletics pages. Runtime map: [team_aliases.json](../web/team_aliases.json). These are search labels, not new football records or replacements for CFBD identifiers. Source URLs are provenance for a maintained configuration file; the app does not fetch them.

@@ -1,5 +1,11 @@
 # Local Credential Inventory and Lifecycle
 
+## Project closeout — November 30, 2026
+
+Prerequisite learning objectives for the next capstone are complete; active work is moving there. This document retains historical implementation/test evidence, not a claim of completed production deployment or security mastery. See the [final checkpoint](checkpoint-summary.md) and [transition plan](post-demo-learning-plan.md).
+
+VM teardown is authorized and staged but execution is not yet reported. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
+
 ## November 28 — Rivendell deployment credentials
 
 Ry supplied successful DB setup/authorization-check output. Fresh deployment passwords are generated on Rivendell with `secrets.token_hex(32)` and kept under root-only `/etc/longhorns-db` (directory 0700, password files 0600): `mysql-root-password`, `mysql-mcp-password`, and `mysql-import-password`. This is plaintext protected by OS permissions, not an encrypted vault. No credentials are delivered to Smaug yet; local Mac credentials below are separate and were not copied.
