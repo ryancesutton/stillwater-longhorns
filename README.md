@@ -10,7 +10,7 @@ As of November 30, 2026, the prerequisite learning objectives for the next capst
 
 The local briefing app works. Smaug MCP and Rivendell MySQL reached independently tested partial-deployment milestones, but cross-VM connectivity, remote data import, credential delivery, full app service and backup/restore remained unfinished. Those tasks are superseded by the capstone, not marked implemented.
 
-VM teardown is authorized and scripts are staged; execution is still awaiting user-reported results. The static site/database must not be described as removed until verified. Local and GitHub repositories are preserved. The new project will prioritize interview understanding and hardening, at least eight hours/week, biweekly mentor reviews, human PR approval and enforced consequential deployment gates. Its charter/context handoff and application choice are pending.
+VM project teardown completed November 30: Ry reported both scripts successful. Read-only checks confirmed preserved SSH/Tailscale, absent named project paths/service accounts, and no former static-site or DB listener. Privileged container/volume deletion is based on Ry’s execution result. Local and GitHub repositories are preserved. The new project will prioritize interview understanding and hardening, at least eight hours/week, biweekly mentor reviews, human PR approval and enforced consequential deployment gates. Its charter/context handoff and application choice are pending.
 
 See [final checkpoint](docs/checkpoint-summary.md), [learning/transition plan](docs/post-demo-learning-plan.md), and [VM teardown runbook](docs/deployment-runbook.md). Earlier status and setup sections below record historical work.
 

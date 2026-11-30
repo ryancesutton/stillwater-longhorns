@@ -4,7 +4,7 @@
 
 Prerequisite learning objectives for the next capstone are complete; active work is moving there. This document retains historical implementation/test evidence, not a claim of completed production deployment or security mastery. See the [final checkpoint](checkpoint-summary.md) and [transition plan](post-demo-learning-plan.md).
 
-VM teardown is authorized and staged but execution is not yet reported. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
+VM project teardown completed November 30, as reported by Ry. Read-only checks confirmed SSH/Tailscale active, named project paths/accounts absent, and former site/DB ports no longer listening. Cross-VM app deployment and recovery were unfinished and are superseded by the capstone. Local/GitHub artifacts remain preserved; use the [runbook](deployment-runbook.md) for pending cleanup status.
 
 Current status: November 18, 2026. Initial read-only inspection completed; no application/database deployment changes applied. Ry installed a dedicated SSH public key on both hosts and key-based access from this session succeeded. The local working app remains the fallback. Owner permission and Ry's sudo capability on Smaug and Rivendell are confirmed.
 
@@ -163,3 +163,8 @@ Scope: stop/remove the named Smaug services, runtime/staging/site files and serv
 SSH/Tailscale/ry/base OS, installed packages, Docker engine/public-image caches and system journals are retained. This is project teardown, not a fresh OS image, cryptographic erasure or snapshot removal. A true OS rebuild must be performed through the VM host. Keep SSH credentials private; retiring project runtime accounts does not revoke the administrator SSH key.
 
 November 30 capstone handoff requirement: Ry requires human PR review before merge and independent human checkpoints for scope/design acceptance, security-sensitive authority changes, destructive operations, production releases and risk acceptance. Bind production approval to the reviewed artifact/target and enforce it through repository/pipeline permissions outside the agents. Preserve audit attribution and define bounded emergency/rollback authority. These gates are planned, not configured. Carry the detailed requirements from [learning plan](post-demo-learning-plan.md#november-30--capstone-human-checkpoints-handoff-requirement) into the new project's charter/backlog. VM teardown execution is still pending user-reported results.
+
+
+## November 30 — Teardown completed
+
+Ry reported both cleanup scripts ran successfully. Subsequent read-only SSH checks on both hosts confirmed SSH and Tailscale services active; `/opt/longhorns`, `/etc/longhorns-db`, the Linrei site path and prior staging paths absent; service accounts absent; former site port 8181 and database port 3307 no longer listening. Docker container/volume deletion is based on the successful privileged-script report, not an independent sudo Docker check. Installed packages/public image caches, system journals, administrative SSH access and base OS remain. These are cleared project deployments, not freshly imaged or securely erased VMs. New capstone handoff/repository/baseline work remains next.
